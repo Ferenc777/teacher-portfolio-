@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ференц Павло — математика, інформатика, портфоліо</title>
+</head>
+<body>
+
+  <header>
+    <h1>Ференц Павло Стефанович</h1>
+    <p>Вчитель математики, інформатики та підприємництва і фінансової грамотності (вища категорія, старший учитель)</p>
+    <p>Шишлівський ліцей Холмківської сільської ради</p>
+
+    <nav aria-label="Головна навігація">
+      <ul>
+        <li><a href="./">Головна</a></li>
+        <li><a href="./attestation/">Про мене та атестація</a></li>
+        <li><a href="./methods/">Методична скарбничка</a></li>
+        <li><a href="./lab/">Інтерактивна лабораторія</a></li>
+        <li><a href="./resources/">Ресурси та шаблони</a></li>
+        <li><a href="./contact/">Контакти та LMS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="hero">
+      <h2>Цифрова лабораторія та атестаційне портфоліо</h2>
+      <p>Практичні матеріали, перевірені на уроках, інтерактивні симулятори та докази професійного розвитку без зайвої теорії.</p>
+      <p>
+        <a href="./attestation/evidence/">Переглянути атестаційні докази</a> |
+        <a href="./lab/">Відкрити інтерактивну лабораторію</a>
+      </p>
+    </section>
+
+    <section id="stats">
+      <h2>Коротко про базу</h2>
+      <ul>
+        <li><strong>Категорія:</strong> вища, звання «старший учитель»</li>
+        <li><strong>Міжатестаційний період:</strong> 2022–2027</li>
+        <li><strong>Формати матеріалів:</strong> PDF, DOCX, HTML/JS, Python</li>
+        <li><strong>Платформи перевірки:</strong> Google Classroom, Moodle</li>
+      </ul>
+    </section>
+
+    <section id="pillars">
+      <h2>Основні розділи</h2>
+
+      <article>
+        <h3><a href="./attestation/">Атестаційне портфоліо</a></h3>
+        <p>Сертифікати, курси (зокрема «Академія ШІ для освітян 3.0») та картки доказів із прив’язкою до конкретних уроків.</p>
+      </article>
+
+      <article>
+        <h3><a href="./methods/">Методична скарбничка</a></h3>
+        <p>Конспекти, паралельні варіанти контрольних робіт, критерії оцінювання НУШ та адаптовані програми.</p>
+      </article>
+
+      <article>
+        <h3><a href="./lab/">Інтерактивна лабораторія</a></h3>
+        <p>Візуалізатори графів і стеків, симулятори заліза ПК, міні-квести з архівації та алгоритмів.</p>
+      </article>
+
+      <article>
+        <h3><a href="./methods/finlit/">Фінансова грамотність</a></h3>
+        <p>Практичні кейси, задачі з відсотками та розрахунки сімейного бюджету на стику з математикою.</p>
+      </article>
+    </section>
+
+    <section id="catalog">
+      <h2>Останні впровадження та матеріали</h2>
+
+      <div>
+        <label for="filter-select">Фільтр за напрямком:</label>
+        <select id="filter-select">
+          <option value="all">Усі напрямки</option>
+          <option value="attestation">Атестація</option>
+          <option value="math">Математика</option>
+          <option value="cs">Інформатика</option>
+          <option value="finlit">Фінансова грамотність</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="search-input">Пошук за назвою або тегом:</label>
+        <input type="search" id="search-input" placeholder="Наприклад: графи, НУШ, 8 клас">
+      </div>
+
+      <div id="catalog-list"></div>
+      <p id="catalog-empty" hidden>За вашим запитом нічого не знайдено.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ференц Павло Стефанович. Матеріали для освітнього використання.</p>
+    <p>
+      <a href="./contact/">Зворотний зв’язок</a> |
+      <a href="https://shyshlivskyi-liceum.in.ua" target="_blank" rel="noopener">Сайт ліцею</a>
+    </p>
+  </footer>
+
+  <script>
+    const catalogItems = [
+      {
+        id: 'EV-2026-07',
+        category: 'attestation',
+        title: 'Картка доказу: Академія ШІ для освітян 3.0 → уроки інформатики',
+        summary: '45 годин (1,5 ECTS). Впровадження інтерактивних тренажерів та оновлених критеріїв оцінювання.',
+        tags: ['атестація', 'ШІ', 'НУШ', 'критерії'],
+        url: './attestation/evidence/#ev-2026-07'
+      },
+      {
+        id: 'CS-8-01',
+        category: 'cs',
+        title: 'Тренажер: Залізо ПК та архівація даних (8 клас)',
+        summary: 'Браузерний квест для закріплення будови комп’ютера і роботи з архівами без важких залежностей.',
+        tags: ['інформатика', '8 клас', 'HTML/JS', 'симулятор'],
+        url: './lab/hardware-archive/'
+      },
+      {
+        id: 'CS-11-02',
+        category: 'cs',
+        title: 'Візуалізація стеків та матриць суміжності графів',
+        summary: 'Приклади на Python (tkinter) для розбору структур даних і модифікованої програми 11 класу.',
+        tags: ['інформатика', '11 клас', 'Python', 'графи', 'стеки'],
+        url: './lab/graphs-stacks/'
+      },
+      {
+        id: 'MATH-7-03',
+        category: 'math',
+        title: 'Діагностичні роботи: паралельні варіанти (PDF/DOCX)',
+        summary: 'Пакет завдань для друку у форматі A4. Ключі перевірки винесені окремо у LMS.',
+        tags: ['математика', '7 клас', 'PDF', 'контрольна'],
+        url: './methods/math/'
+      },
+      {
+        id: 'FIN-8-01',
+        category: 'finlit',
+        title: 'Кейс-практикум: Розрахунок бюджету та відсотків',
+        summary: 'Прикладні задачі з підприємництва і фінансової грамотності для командної роботи.',
+        tags: ['фінансова грамотність', 'відсотки', 'кейс'],
+        url: './methods/finlit/'
+      }
+    ];
+
+    const listContainer = document.getElementById('catalog-list');
+    const emptyMessage = document.getElementById('catalog-empty');
+    const filterSelect = document.getElementById('filter-select');
+    const searchInput = document.getElementById('search-input');
+
+    function renderCatalog() {
+      const selectedCategory = filterSelect.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = catalogItems.filter((item) => {
+        const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+        const searchableText = [item.id, item.title, item.summary, ...item.tags].join(' ').toLowerCase();
+        const matchesQuery = query === '' || searchableText.includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      listContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyMessage.hidden = false;
+        return;
+      }
+
+      emptyMessage.hidden = true;
+
+      filtered.forEach((item) => {
+        const article = document.createElement('article');
+
+        const title = document.createElement('h3');
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = `${item.id}: ${item.title}`;
+        title.appendChild(link);
+
+        const desc = document.createElement('p');
+        desc.textContent = item.summary;
+
+        const meta = document.createElement('p');
+        const small = document.createElement('small');
+        small.textContent = `Теги: ${item.tags.join(', ')}`;
+        meta.appendChild(small);
+
+        article.appendChild(title);
+        article.appendChild(desc);
+        article.appendChild(meta);
+        listContainer.appendChild(article);
+      });
+    }
+
+    filterSelect.addEventListener('change', renderCatalog);
+    searchInput.addEventListener('input', renderCatalog);
+
+    renderCatalog();
+  </script>
+
+</body>
+</html>
