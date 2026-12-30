@@ -1,0 +1,297 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2f7;
+  --text: #16202a;
+  --muted: #526071;
+  --border: #d7e0ea;
+  --primary: #1b4965;
+  --primary-soft: #e6f0f6;
+  --accent: #b4690e;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(22, 32, 42, 0.06);
+  --max-w: 1040px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Шапка та навігація */
+header {
+  background: linear-gradient(135deg, #12354c 0%, #1b4965 100%);
+  color: #ffffff;
+  padding: 28px 20px 22px;
+  border-bottom: 4px solid var(--accent);
+}
+
+header > * {
+  max-width: var(--max-w);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.01em;
+}
+
+header p {
+  margin: 0 0 6px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.98rem;
+}
+
+nav {
+  margin-top: 18px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Основний контейнер */
+main {
+  max-width: var(--max-w);
+  margin: 28px auto 48px;
+  padding: 0 20px;
+  display: grid;
+  gap: 22px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  color: var(--primary);
+}
+
+/* Hero-блок */
+#hero {
+  background: var(--surface);
+  border-left: 5px solid var(--primary);
+}
+
+#hero p:last-child {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#hero a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 600;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+#hero a + a {
+  background: var(--surface-alt);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+#hero a:hover {
+  opacity: 0.92;
+}
+
+/* Метрики */
+#stats ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+#stats li {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 0.95rem;
+}
+
+/* 4 опорні розділи */
+#pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+#pillars > h2 {
+  grid-column: 1 / -1;
+}
+
+#pillars article {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+#pillars article:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+#pillars h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+#pillars p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Фільтри та каталог */
+#catalog > div {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-right: 14px;
+  margin-bottom: 16px;
+  min-width: 220px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+select,
+input[type="search"] {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+#catalog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+#catalog-list article {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fcfdff;
+}
+
+#catalog-list h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+#catalog-list p {
+  margin: 0 0 8px;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+#catalog-list small {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.8rem;
+}
+
+/* Підвал */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+/* Друк (актуально для атестації) */
+@media print {
+  header,
+  nav,
+  #catalog > div,
+  footer {
+    display: none;
+  }
+
+  body,
+  section {
+    background: #ffffff;
+    box-shadow: none;
+    border-color: #cccccc;
+  }
+}
